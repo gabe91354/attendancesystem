@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Page</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 400px;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #4a90e2;
+      box-shadow: 0 0 6px rgba(74, 144, 226, 0.4);
+    }
+
+    textarea {
+      height: 90px;
+      resize: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #4a90e2;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #357ABD;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    #studentMsg {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #4a90e2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 Student Page</h2>
+    <input id="studentName" type="text" placeholder="Your name">
+
+    <select id="course">
+      <option disabled selected>Select your course</option>
+      <option>BS Computer Science</option>
+      <option>BS Civil Engineering</option>
+      <option>BS Information Technology</option>
+      <option>BS Accountancy</option>
+    </select>
+
+    <textarea id="reason" placeholder="Enter your reason"></textarea>
+
+    <button onclick="submitExcuse()">Submit</button>
+    <p id="studentMsg"></p>
+
+    <p><a href="index.html">⬅ Back to Home</a></p>
+  </div>
+
+<script>
+let excuses = JSON.parse(localStorage.getItem("excuses")) || [];
+
+function saveData() {
+  localStorage.setItem("excuses", JSON.stringify(excuses));
+}
+
+function submitExcuse() {
+  let name = document.getElementById("studentName").value.trim();
+  let course = document.getElementById("course").value;
+  let reason = document.getElementById("reason").value.trim();
+  let msg = document.getElementById("studentMsg");
+
+  if (!name || !reason || course === "Select your course") {
+    msg.innerText = "⚠️ Please fill in all fields.";
+    msg.style.color = "orange";
+    return;
+  }
+
+  excuses.push({ name, course, reason, status: "Pending" });
+  saveData();
+
+  msg.innerText = "✅ Excuse submitted. Wait for approval.";
+  msg.style.color = "green";
+
+  document.getElementById("studentName").value = "";
+  document.getElementById("reason").value = "";
+  document.getElementById("course").selectedIndex = 0;
+}
+</script>
+</body>
+</html>

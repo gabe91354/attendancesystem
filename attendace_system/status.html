@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Check Status</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 350px;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #4a90e2;
+      box-shadow: 0 0 6px rgba(74, 144, 226, 0.4);
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #4a90e2;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #357ABD;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    #statusResult {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #4a90e2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔍 Check Excuse Status</h2>
+    <input id="checkName" type="text" placeholder="Enter your name">
+    <br>
+    <button onclick="checkStatus()">Check</button>
+    <p id="statusResult"></p>
+    <p><a href="index.html">⬅ Back to Home</a></p>
+  </div>
+
+<script>
+let excuses = JSON.parse(localStorage.getItem("excuses")) || [];
+
+function checkStatus() {
+  let name = document.getElementById("checkName").value.trim();
+  let result = document.getElementById("statusResult");
+
+  let found = excuses.find(e => e.name.toLowerCase() === name.toLowerCase());
+
+  if (found) {
+    result.innerText = `✅ Your excuse status: ${found.status}`;
+    result.style.color = found.status === "Approved" ? "green" : 
+                         found.status === "Rejected" ? "red" : "#444";
+  } else {
+    result.innerText = "⚠️ No record found.";
+    result.style.color = "orange";
+  }
+}
+</script>
+</body>
+</html>
